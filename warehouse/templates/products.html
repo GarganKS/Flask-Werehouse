@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Товари{% endblock %}
+
+{% block content %}
+<p>Усього товарів: {{ total }}</p>
+
+<form method="post" action="{{ url_for('warehouse.replenish', count=1) }}">
+    <button type="submit">+1</button>
+</form>
+<form method="post" action="{{ url_for('warehouse.replenish', count=5) }}">
+    <button type="submit">+5</button>
+</form>
+<form method="post" action="{{ url_for('warehouse.replenish', count=10) }}">
+    <button type="submit">+10</button>
+</form>
+
+{% if products %}
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Назва</th>
+            <th>Категорія</th>
+            <th>Матеріал</th>
+            <th>Бренд</th>
+            <th>Ціна</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in products %}
+        <tr>
+            <td>{{ p.id }}</td>
+            <td>{{ p.name }}</td>
+            <td>{{ p.category }}</td>
+            <td>{{ p.material }}</td>
+            <td>{{ p.brand }}</td>
+            <td>{{ "%.2f"|format(p.price) }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>Склад порожній</p>
+{% endif %}
+{% endblock %}
